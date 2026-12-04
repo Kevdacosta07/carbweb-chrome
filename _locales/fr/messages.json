@@ -1,0 +1,218 @@
+{
+  "extName": {
+    "message": "CarbWeb : empreinte de vos IA"
+  },
+  "extDescription": {
+    "message": "Estime l'énergie et le CO₂ des réponses d'IA que vous recevez (ChatGPT, Claude, Gemini, Le Chat...). Tout reste dans votre navigateur."
+  },
+  "actionTitle": {
+    "message": "Empreinte de vos réponses d'IA"
+  },
+  "today": {
+    "message": "Aujourd'hui"
+  },
+  "week": {
+    "message": "7 jours"
+  },
+  "total": {
+    "message": "Total"
+  },
+  "responses": {
+    "message": "réponses"
+  },
+  "oneResponse": {
+    "message": "réponse"
+  },
+  "tokens": {
+    "message": "tokens estimés"
+  },
+  "energy": {
+    "message": "Énergie"
+  },
+  "range": {
+    "message": "Fourchette : $1"
+  },
+  "equals": {
+    "message": "Soit environ"
+  },
+  "carKm": {
+    "message": "$1 km en voiture"
+  },
+  "carM": {
+    "message": "$1 m en voiture"
+  },
+  "charges": {
+    "message": "$1 recharges de smartphone"
+  },
+  "last7": {
+    "message": "7 derniers jours"
+  },
+  "byService": {
+    "message": "Par service"
+  },
+  "empty": {
+    "message": "Aucune réponse d'IA comptée pour cette période. Posez une question à ChatGPT, Claude, Gemini, Le Chat, Perplexity ou Copilot, puis revenez ici."
+  },
+  "guessed": {
+    "message": "$1 réponses sans modèle affiché : modèle par défaut du service."
+  },
+  "siteOn": {
+    "message": "Suivi actif sur $1"
+  },
+  "siteOff": {
+    "message": "Suivi désactivé sur $1"
+  },
+  "pageDiag": {
+    "message": "Sur cette page : repérées $1, comptées $2"
+  },
+  "recentTitle": {
+    "message": "Dernières réponses comptées"
+  },
+  "noRecent": {
+    "message": "Aucune réponse comptée pour l'instant."
+  },
+  "wordsCount": {
+    "message": "$1 mots"
+  },
+  "modelUnknown": {
+    "message": "modèle inconnu"
+  },
+  "byDefault": {
+    "message": "par défaut"
+  },
+  "showText": {
+    "message": "Voir le texte mesuré"
+  },
+  "excerptNote": {
+    "message": "Textes affichés pour vérifier ce qui a été mesuré. Ils restent dans cet onglet et ne sont jamais enregistrés."
+  },
+  "disableHere": {
+    "message": "Désactiver ici"
+  },
+  "enableHere": {
+    "message": "Réactiver ici"
+  },
+  "privacyShort": {
+    "message": "Estimation selon la méthode EcoLogits. Aucun texte n'est enregistré ni envoyé : seuls des compteurs restent dans votre navigateur."
+  },
+  "method": {
+    "message": "Méthode"
+  },
+  "settings": {
+    "message": "Réglages"
+  },
+  "optionsTitle": {
+    "message": "Réglages de CarbWeb"
+  },
+  "servicesTitle": {
+    "message": "Services suivis"
+  },
+  "servicesHelp": {
+    "message": "Décochez un service pour ne plus compter ses réponses. L'extension ne lit alors plus rien sur ce site."
+  },
+  "sitesTitle": {
+    "message": "Sites désactivés"
+  },
+  "sitesHelp": {
+    "message": "Domaines sur lesquels le suivi est coupé, sous-domaines compris (par exemple chatgpt.com)."
+  },
+  "sitePlaceholder": {
+    "message": "domaine.com"
+  },
+  "add": {
+    "message": "Ajouter"
+  },
+  "remove": {
+    "message": "Retirer"
+  },
+  "noSites": {
+    "message": "Aucun site désactivé."
+  },
+  "dataTitle": {
+    "message": "Vos données"
+  },
+  "dataHelp": {
+    "message": "Sont conservés, dans ce navigateur seulement : le nombre de réponses, les tokens estimés, l'énergie et le CO₂ estimés, par jour et par service, ainsi que l'heure, le service et le modèle des 30 dernières réponses et le nombre de recherches faites sans réponse IA. Le détail par jour est gardé 400 jours. Jamais le texte de vos questions ni des réponses."
+  },
+  "since": {
+    "message": "Statistiques depuis le $1."
+  },
+  "reset": {
+    "message": "Effacer les statistiques"
+  },
+  "resetConfirm": {
+    "message": "Effacer toutes les statistiques ? Cette action est définitive."
+  },
+  "resetDone": {
+    "message": "Statistiques effacées."
+  },
+  "saved": {
+    "message": "Enregistré."
+  },
+  "methodTitle": {
+    "message": "Méthode et limites"
+  },
+  "methodText": {
+    "message": "Chaque réponse est mesurée en mots une fois sa génération terminée, convertie en tokens (1 token pour 0,75 mot), puis passée dans le modèle EcoLogits : énergie des GPU et du serveur, refroidissement du centre de données et part de fabrication du matériel. Le résultat est une fourchette, car les fournisseurs ne publient pas la taille de leurs modèles. Le raisonnement caché des modèles, les images et les fichiers ne sont pas comptés : l'estimation est donc plutôt basse."
+  },
+  "contact": {
+    "message": "Contact : $1"
+  },
+  "privacyLink": {
+    "message": "Politique de confidentialité"
+  },
+  "tipTitle": {
+    "message": "Un conseil"
+  },
+  "tipNext": {
+    "message": "Conseil suivant"
+  },
+  "tipLighter": {
+    "message": "Votre dernière réponse ($1) a émis $2. Avec $3, elle en aurait émis $4, soit $5 fois moins. Pour une question simple, un modèle léger suffit."
+  },
+  "tipGoogle": {
+    "message": "Cette semaine, Google vous a servi $1 Aperçus IA que vous n'aviez pas demandés ($2 de CO₂). La recherche sans IA les supprime."
+  },
+  "tipShort": {
+    "message": "Vos réponses font en moyenne $1 mots. Demandez une réponse courte (« en trois phrases ») : l'empreinte baisse avec la longueur."
+  },
+  "tipSearch": {
+    "message": "Pour une information simple (horaire, adresse, définition), une recherche classique suffit et consomme bien moins qu'une réponse d'IA."
+  },
+  "tipRegenerate": {
+    "message": "Évitez de régénérer une réponse pour la reformuler : chaque nouvelle version est une réponse complète. Précisez plutôt votre demande."
+  },
+  "tipNoAi": {
+    "message": "Google ajoute un Aperçu IA à de nombreuses recherches, même quand vous ne le demandez pas. La recherche sans IA affiche les résultats sans lui."
+  },
+  "noAiTitle": {
+    "message": "Recherche sans IA"
+  },
+  "noAiOff": {
+    "message": "Ouvre vos recherches Google, Bing, DuckDuckGo et Brave dans leur version sans réponse IA."
+  },
+  "noAiOn": {
+    "message": "Activée."
+  },
+  "noAiCount": {
+    "message": "Activée : $1 recherches sans réponse IA."
+  },
+  "noAiEnable": {
+    "message": "Activer"
+  },
+  "noAiRedo": {
+    "message": "Refaire sans IA"
+  },
+  "noAiHelp": {
+    "message": "Vos recherches s'ouvrent dans la version sans IA que chaque moteur propose : vue « Web » de Google, « Web Mode » de Bing, noai.duckduckgo.com et Brave Search sans résumé. Pour revoir la réponse IA d'une recherche, revenez sur l'onglet « Tous » : l'extension ne rebascule pas cette recherche. Seul le nombre de recherches faites ainsi est conservé, jamais leur contenu."
+  },
+  "reportButton": {
+    "message": "Voir mon bilan complet sur carbweb.ch"
+  },
+  "svc_google": {
+    "message": "Aperçu IA Google"
+  },
+  "unknownModel": {
+    "message": "modèle non affiché"
+  }
+}

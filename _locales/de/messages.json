@@ -1,0 +1,218 @@
+{
+  "extName": {
+    "message": "CarbWeb: Fussabdruck Ihrer KI"
+  },
+  "extDescription": {
+    "message": "Schätzt Energie und CO₂ Ihrer KI-Antworten (ChatGPT, Claude, Gemini, Le Chat...). Alle Daten bleiben in Ihrem Browser."
+  },
+  "actionTitle": {
+    "message": "Fussabdruck Ihrer KI-Antworten"
+  },
+  "today": {
+    "message": "Heute"
+  },
+  "week": {
+    "message": "7 Tage"
+  },
+  "total": {
+    "message": "Gesamt"
+  },
+  "responses": {
+    "message": "Antworten"
+  },
+  "oneResponse": {
+    "message": "Antwort"
+  },
+  "tokens": {
+    "message": "geschätzte Tokens"
+  },
+  "energy": {
+    "message": "Energie"
+  },
+  "range": {
+    "message": "Spanne: $1"
+  },
+  "equals": {
+    "message": "Das entspricht etwa"
+  },
+  "carKm": {
+    "message": "$1 km mit dem Auto"
+  },
+  "carM": {
+    "message": "$1 m mit dem Auto"
+  },
+  "charges": {
+    "message": "$1 Smartphone-Ladungen"
+  },
+  "last7": {
+    "message": "Letzte 7 Tage"
+  },
+  "byService": {
+    "message": "Nach Dienst"
+  },
+  "empty": {
+    "message": "Für diesen Zeitraum wurde keine KI-Antwort gezählt. Stellen Sie ChatGPT, Claude, Gemini, Le Chat, Perplexity oder Copilot eine Frage und schauen Sie dann wieder hier."
+  },
+  "guessed": {
+    "message": "$1 Antworten ohne angezeigtes Modell: Standardmodell des Dienstes."
+  },
+  "siteOn": {
+    "message": "Erfassung aktiv auf $1"
+  },
+  "siteOff": {
+    "message": "Erfassung deaktiviert auf $1"
+  },
+  "pageDiag": {
+    "message": "Auf dieser Seite: erkannt $1, gezählt $2"
+  },
+  "recentTitle": {
+    "message": "Zuletzt gezählte Antworten"
+  },
+  "noRecent": {
+    "message": "Noch keine Antwort gezählt."
+  },
+  "wordsCount": {
+    "message": "$1 Wörter"
+  },
+  "modelUnknown": {
+    "message": "unbekanntes Modell"
+  },
+  "byDefault": {
+    "message": "Standard"
+  },
+  "showText": {
+    "message": "Gemessenen Text anzeigen"
+  },
+  "excerptNote": {
+    "message": "Texte zur Kontrolle der Messung. Sie bleiben in diesem Tab und werden nie gespeichert."
+  },
+  "disableHere": {
+    "message": "Hier deaktivieren"
+  },
+  "enableHere": {
+    "message": "Hier aktivieren"
+  },
+  "privacyShort": {
+    "message": "Schätzung nach der EcoLogits-Methode. Kein Text wird gespeichert oder gesendet: nur Zähler bleiben in Ihrem Browser."
+  },
+  "method": {
+    "message": "Methode"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "optionsTitle": {
+    "message": "CarbWeb-Einstellungen"
+  },
+  "servicesTitle": {
+    "message": "Erfasste Dienste"
+  },
+  "servicesHelp": {
+    "message": "Deaktivieren Sie einen Dienst, damit seine Antworten nicht mehr gezählt werden. Die Erweiterung liest dann nichts mehr auf dieser Seite."
+  },
+  "sitesTitle": {
+    "message": "Deaktivierte Seiten"
+  },
+  "sitesHelp": {
+    "message": "Domains, auf denen die Erfassung ausgeschaltet ist, inklusive Subdomains (zum Beispiel chatgpt.com)."
+  },
+  "sitePlaceholder": {
+    "message": "domain.ch"
+  },
+  "add": {
+    "message": "Hinzufügen"
+  },
+  "remove": {
+    "message": "Entfernen"
+  },
+  "noSites": {
+    "message": "Keine deaktivierte Seite."
+  },
+  "dataTitle": {
+    "message": "Ihre Daten"
+  },
+  "dataHelp": {
+    "message": "Nur in diesem Browser gespeichert: Anzahl der Antworten, geschätzte Tokens, geschätzte Energie und CO₂, pro Tag und Dienst, sowie Uhrzeit, Dienst und Modell der letzten 30 Antworten und die Anzahl der Suchen ohne KI-Antwort. Die Tageswerte werden 400 Tage aufbewahrt. Nie der Text Ihrer Fragen oder der Antworten."
+  },
+  "since": {
+    "message": "Statistik seit dem $1."
+  },
+  "reset": {
+    "message": "Statistik löschen"
+  },
+  "resetConfirm": {
+    "message": "Alle Statistiken löschen? Dies kann nicht rückgängig gemacht werden."
+  },
+  "resetDone": {
+    "message": "Statistik gelöscht."
+  },
+  "saved": {
+    "message": "Gespeichert."
+  },
+  "methodTitle": {
+    "message": "Methode und Grenzen"
+  },
+  "methodText": {
+    "message": "Jede Antwort wird nach Ende der Generierung in Wörtern gemessen, in Tokens umgerechnet (1 Token pro 0,75 Wort) und dann ins EcoLogits-Modell gegeben: Energie von GPUs und Server, Kühlung des Rechenzentrums und Anteil der Hardware-Herstellung. Das Ergebnis ist eine Spanne, da die Anbieter die Grösse ihrer Modelle nicht veröffentlichen. Verdecktes Denken der Modelle, Bilder und Dateien werden nicht gezählt: Die Schätzung ist daher eher tief."
+  },
+  "contact": {
+    "message": "Kontakt: $1"
+  },
+  "privacyLink": {
+    "message": "Datenschutzerklärung"
+  },
+  "tipTitle": {
+    "message": "Ein Tipp"
+  },
+  "tipNext": {
+    "message": "Nächster Tipp"
+  },
+  "tipLighter": {
+    "message": "Ihre letzte Antwort ($1) verursachte $2. Mit $3 wären es $4 gewesen, also $5-mal weniger. Für eine einfache Frage reicht ein leichtes Modell."
+  },
+  "tipGoogle": {
+    "message": "Diese Woche hat Ihnen Google $1 KI-Übersichten angezeigt, um die Sie nicht gebeten hatten ($2 CO₂). Die Suche ohne KI entfernt sie."
+  },
+  "tipShort": {
+    "message": "Ihre Antworten haben im Schnitt $1 Wörter. Bitten Sie um eine kurze Antwort („in drei Sätzen“): Der Fussabdruck sinkt mit der Länge."
+  },
+  "tipSearch": {
+    "message": "Für eine einfache Information (Fahrplan, Adresse, Definition) reicht eine normale Suche, und sie verbraucht viel weniger als eine KI-Antwort."
+  },
+  "tipRegenerate": {
+    "message": "Lassen Sie eine Antwort nicht neu generieren, nur um sie umzuformulieren: Jede neue Version ist eine vollständige Antwort. Präzisieren Sie lieber Ihre Frage."
+  },
+  "tipNoAi": {
+    "message": "Google fügt vielen Suchen eine KI-Übersicht hinzu, auch wenn Sie nicht danach fragen. Die Suche ohne KI zeigt die Ergebnisse ohne sie."
+  },
+  "noAiTitle": {
+    "message": "Suche ohne KI"
+  },
+  "noAiOff": {
+    "message": "Öffnet Ihre Suchen bei Google, Bing, DuckDuckGo und Brave in der Version ohne KI-Antwort."
+  },
+  "noAiOn": {
+    "message": "Aktiviert."
+  },
+  "noAiCount": {
+    "message": "Aktiviert: $1 Suchen ohne KI-Antwort."
+  },
+  "noAiEnable": {
+    "message": "Aktivieren"
+  },
+  "noAiRedo": {
+    "message": "Ohne KI wiederholen"
+  },
+  "noAiHelp": {
+    "message": "Ihre Suchen öffnen sich in der Version ohne KI, die jede Suchmaschine anbietet: Google-Ansicht „Web“, „Web Mode“ von Bing, noai.duckduckgo.com und Brave Search ohne Zusammenfassung. Um die KI-Antwort einer Suche wieder zu sehen, wechseln Sie zum Tab „Alle“: Die Erweiterung schaltet diese Suche nicht erneut um. Gespeichert wird nur die Anzahl dieser Suchen, nie ihr Inhalt."
+  },
+  "reportButton": {
+    "message": "Meine vollständige Bilanz auf carbweb.ch"
+  },
+  "svc_google": {
+    "message": "Google KI-Übersicht"
+  },
+  "unknownModel": {
+    "message": "Modell nicht angezeigt"
+  }
+}

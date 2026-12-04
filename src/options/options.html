@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CarbWeb</title>
+    <link rel="stylesheet" href="../ui.css">
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <main>
+        <header>
+            <img src="../../icons/icon-48.png" alt="" width="40" height="40">
+            <h1 data-i18n="optionsTitle"></h1>
+        </header>
+
+        <section>
+            <h2 data-i18n="servicesTitle"></h2>
+            <p class="help" data-i18n="servicesHelp"></p>
+            <div id="services" class="services"></div>
+        </section>
+
+        <section>
+            <h2 data-i18n="noAiTitle"></h2>
+            <p class="help" data-i18n="noAiHelp"></p>
+            <div class="services"><label><input type="checkbox" id="noai"><span data-i18n="noAiTitle"></span></label></div>
+        </section>
+
+        <section>
+            <h2 data-i18n="sitesTitle"></h2>
+            <p class="help" data-i18n="sitesHelp"></p>
+            <form id="site-form" class="site-form">
+                <input id="site-input" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="sitePlaceholder" data-i18n-title="sitesTitle">
+                <button type="submit" class="btn primary" data-i18n="add"></button>
+            </form>
+            <ul id="sites" class="sites"></ul>
+        </section>
+
+        <section>
+            <h2 data-i18n="dataTitle"></h2>
+            <p class="help" data-i18n="dataHelp"></p>
+            <p class="help" id="since"></p>
+            <button type="button" id="reset" class="btn danger" data-i18n="reset"></button>
+        </section>
+
+        <section>
+            <h2 data-i18n="methodTitle"></h2>
+            <p class="help" data-i18n="methodText"></p>
+            <p class="help">
+                <a href="https://carbweb.ch" target="_blank" rel="noopener">carbweb.ch</a> ·
+                <a href="https://carbweb.ch/confidentialite" target="_blank" rel="noopener" data-i18n="privacyLink"></a> ·
+                <span id="contact"></span>
+            </p>
+        </section>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="../footprint.js"></script>
+    <script src="../services.js"></script>
+    <script src="../ui.js"></script>
+    <script src="options.js"></script>
+</body>
+</html>

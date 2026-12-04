@@ -1,0 +1,218 @@
+{
+  "extName": {
+    "message": "CarbWeb: your AI footprint"
+  },
+  "extDescription": {
+    "message": "Estimates the energy and CO₂ of the AI answers you receive (ChatGPT, Claude, Gemini, Le Chat...). Everything stays in your browser."
+  },
+  "actionTitle": {
+    "message": "Footprint of your AI answers"
+  },
+  "today": {
+    "message": "Today"
+  },
+  "week": {
+    "message": "7 days"
+  },
+  "total": {
+    "message": "Total"
+  },
+  "responses": {
+    "message": "answers"
+  },
+  "oneResponse": {
+    "message": "answer"
+  },
+  "tokens": {
+    "message": "estimated tokens"
+  },
+  "energy": {
+    "message": "Energy"
+  },
+  "range": {
+    "message": "Range: $1"
+  },
+  "equals": {
+    "message": "Roughly"
+  },
+  "carKm": {
+    "message": "$1 km by car"
+  },
+  "carM": {
+    "message": "$1 m by car"
+  },
+  "charges": {
+    "message": "$1 smartphone charges"
+  },
+  "last7": {
+    "message": "Last 7 days"
+  },
+  "byService": {
+    "message": "By service"
+  },
+  "empty": {
+    "message": "No AI answer counted for this period. Ask ChatGPT, Claude, Gemini, Le Chat, Perplexity or Copilot something, then come back here."
+  },
+  "guessed": {
+    "message": "$1 answers without a displayed model: the service default model was used."
+  },
+  "siteOn": {
+    "message": "Tracking on $1"
+  },
+  "siteOff": {
+    "message": "Tracking off on $1"
+  },
+  "pageDiag": {
+    "message": "On this page: found $1, counted $2"
+  },
+  "recentTitle": {
+    "message": "Last counted answers"
+  },
+  "noRecent": {
+    "message": "No answer counted yet."
+  },
+  "wordsCount": {
+    "message": "$1 words"
+  },
+  "modelUnknown": {
+    "message": "unknown model"
+  },
+  "byDefault": {
+    "message": "default"
+  },
+  "showText": {
+    "message": "Show the measured text"
+  },
+  "excerptNote": {
+    "message": "Texts shown to check what was measured. They stay in this tab and are never stored."
+  },
+  "disableHere": {
+    "message": "Turn off here"
+  },
+  "enableHere": {
+    "message": "Turn on here"
+  },
+  "privacyShort": {
+    "message": "Estimate based on the EcoLogits method. No text is stored or sent: only counters stay in your browser."
+  },
+  "method": {
+    "message": "Method"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "optionsTitle": {
+    "message": "CarbWeb settings"
+  },
+  "servicesTitle": {
+    "message": "Tracked services"
+  },
+  "servicesHelp": {
+    "message": "Untick a service to stop counting its answers. The extension then reads nothing on that site."
+  },
+  "sitesTitle": {
+    "message": "Turned-off sites"
+  },
+  "sitesHelp": {
+    "message": "Domains where tracking is off, subdomains included (for example chatgpt.com)."
+  },
+  "sitePlaceholder": {
+    "message": "domain.com"
+  },
+  "add": {
+    "message": "Add"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "noSites": {
+    "message": "No site turned off."
+  },
+  "dataTitle": {
+    "message": "Your data"
+  },
+  "dataHelp": {
+    "message": "Stored in this browser only: number of answers, estimated tokens, estimated energy and CO₂, per day and per service, plus the time, service and model of the last 30 answers and the number of searches made without an AI answer. Daily detail is kept for 400 days. Never the text of your questions or of the answers."
+  },
+  "since": {
+    "message": "Statistics since $1."
+  },
+  "reset": {
+    "message": "Clear statistics"
+  },
+  "resetConfirm": {
+    "message": "Clear all statistics? This cannot be undone."
+  },
+  "resetDone": {
+    "message": "Statistics cleared."
+  },
+  "saved": {
+    "message": "Saved."
+  },
+  "methodTitle": {
+    "message": "Method and limits"
+  },
+  "methodText": {
+    "message": "Each answer is measured in words once it has finished generating, converted to tokens (1 token per 0.75 word), then run through the EcoLogits model: GPU and server energy, data centre cooling and a share of hardware manufacturing. The result is a range, because providers do not publish the size of their models. Hidden model reasoning, images and files are not counted, so the estimate tends to be low."
+  },
+  "contact": {
+    "message": "Contact: $1"
+  },
+  "privacyLink": {
+    "message": "Privacy policy"
+  },
+  "tipTitle": {
+    "message": "A tip"
+  },
+  "tipNext": {
+    "message": "Next tip"
+  },
+  "tipLighter": {
+    "message": "Your last answer ($1) emitted $2. With $3 it would have emitted $4, $5 times less. For a simple question, a light model is enough."
+  },
+  "tipGoogle": {
+    "message": "This week Google served you $1 AI Overviews you did not ask for ($2 of CO₂). Search without AI removes them."
+  },
+  "tipShort": {
+    "message": "Your answers average $1 words. Ask for a short answer (\"in three sentences\"): the footprint shrinks with length."
+  },
+  "tipSearch": {
+    "message": "For simple information (a timetable, an address, a definition), a regular search is enough and uses far less than an AI answer."
+  },
+  "tipRegenerate": {
+    "message": "Avoid regenerating an answer just to reword it: each new version is a full answer. Refine your request instead."
+  },
+  "tipNoAi": {
+    "message": "Google adds an AI Overview to many searches, even when you do not ask for one. Search without AI shows the results without it."
+  },
+  "noAiTitle": {
+    "message": "Search without AI"
+  },
+  "noAiOff": {
+    "message": "Opens your Google, Bing, DuckDuckGo and Brave searches in their version without an AI answer."
+  },
+  "noAiOn": {
+    "message": "On."
+  },
+  "noAiCount": {
+    "message": "On: $1 searches without an AI answer."
+  },
+  "noAiEnable": {
+    "message": "Turn on"
+  },
+  "noAiRedo": {
+    "message": "Redo without AI"
+  },
+  "noAiHelp": {
+    "message": "Your searches open in the AI-free version each engine offers: Google's \"Web\" view, Bing's \"Web Mode\", noai.duckduckgo.com and Brave Search without summary. To see the AI answer of a search again, go back to the \"All\" tab: the extension does not switch that search again. Only the number of such searches is kept, never their content."
+  },
+  "reportButton": {
+    "message": "See my full report on carbweb.ch"
+  },
+  "svc_google": {
+    "message": "Google AI Overview"
+  },
+  "unknownModel": {
+    "message": "model not shown"
+  }
+}
