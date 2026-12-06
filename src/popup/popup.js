@@ -233,8 +233,8 @@
 
     // Bilan complet sur carbweb.ch : les compteurs voyagent après le « # » de l'adresse, jamais jusqu'au serveur.
     $('report').addEventListener('click', async () => {
-        const [{ recent }, current] = await Promise.all([chrome.storage.local.get('recent'), U.getStats()]);
-        const url = await globalThis.CarbWebExport.reportUrl(current, Array.isArray(recent) ? recent : [], U.uiLang);
+        const [{ recent, web }, current] = await Promise.all([chrome.storage.local.get(['recent', 'web']), U.getStats()]);
+        const url = await globalThis.CarbWebExport.reportUrl(current, Array.isArray(recent) ? recent : [], web, U.uiLang);
         await chrome.tabs.create({ url });
         window.close();
     });
@@ -244,8 +244,116 @@
             period = b.dataset.period;
             document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
             renderSummary();
+            renderWeb();
         }),
     );
+
+    // Pages web visitées ------------------------------------------------------------------------------
+    const P = globalThis.CarbWebPages;
+
+    async function renderWeb() {
+        const [settings, granted] = await Promise.all([U.getSettings(), U.webGranted()]);
+        const on = !!settings.web && granted;
+        $('web-off').hidden = on;
+        $('web-on').hidden = !on;
+        if (!on) return;
+        const w = await U.getWeb(period);
+        const g = P.pageGrams(w.b);
+        $('web-co2').textContent = U.grams(g);
+        $('web-pages').textContent = U.int(w.p);
+        $('web-pages-label').textContent = w.p === 1 ? U.t('webOnePage') : U.t('webPages');
+        $('web-bytes').textContent = U.bytes(w.b);
+        const km = g / F.CAR_G_PER_KM;
+        // Équivalence affichée à partir d'un mètre en voiture : en dessous, « 0 m » n'aide pas à se représenter le chiffre.
+        $('web-car').textContent = km * 1000 >= 1 ? `${U.t('equals')} ${km < 1 ? U.t('carM', [U.int(km * 1000)]) : U.t('carKm', [U.num(km)])}` : '';
+        $('web-empty').hidden = w.p > 0;
+
+        const list = $('web-sites');
+        list.textContent = '';
+        const rows = Object.entries(w.s).sort((a, b) => b[1][1] - a[1][1]).slice(0, 5);
+        const max = rows.length ? rows[0][1][1] : 0;
+        for (const [host, [p, b]] of rows) {
+            const li = el('li');
+            const meter = el('div', 'meter');
+            const fill = el('span');
+            fill.style.width = `${max ? Math.max(2, (b / max) * 100) : 0}%`;
+            meter.append(fill);
+            li.append(el('span', null, host), el('b', null, U.grams(P.pageGrams(b))), meter,
+                el('span', 'meta', `${U.int(p)} ${p === 1 ? U.t('webOnePage') : U.t('webPages')} · ${U.bytes(b)} · ${U.t('perPage', [U.grams(P.pageGrams(p ? b / p : b))])}`));
+            list.append(li);
+        }
+        renderPageNow();
+    }
+
+    /** La page de l'onglet ouvert : poids mesuré jusqu'ici, CO₂ et note, ou la raison pour laquelle elle n'est pas comptée. */
+    async function renderPageNow() {
+        let tab;
+        try {
+            [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        } catch (e) {
+            return;
+        }
+        const box = $('page-now');
+        if (!tab || tab.id == null) {
+            box.hidden = true;
+            return;
+        }
+        const key = `tab:${tab.id}`;
+        const page = (await chrome.storage.session.get(key).catch(() => ({})))[key];
+        const host = (page && page.host) || P.hostOf(tab.url || '');
+        if (!host) {
+            box.hidden = true; // page du navigateur (nouvel onglet, réglages...)
+            return;
+        }
+        box.hidden = false;
+        $('page-host').textContent = host;
+        const gradeEl = $('page-grade');
+        const toggle = $('page-toggle');
+        toggle.hidden = true;
+        gradeEl.textContent = '';
+        $('page-co2').textContent = '';
+        const settings = await U.getSettings();
+        const off = settings.disabledSites.some((h) => host === h || host.endsWith('.' + h));
+        if (P.isSearchEngine(tab.url || `https://${host}/`) || (page && page.skip === 'search')) {
+            $('page-meta').textContent = U.t('pageSearch');
+            return;
+        }
+        toggle.hidden = false;
+        toggle.textContent = U.t(off ? 'enableHere' : 'disableHere');
+        toggle.onclick = async () => {
+            const s = await U.getSettings();
+            s.disabledSites = off ? s.disabledSites.filter((h) => !(host === h || host.endsWith('.' + h))) : [...new Set([...s.disabledSites, host])];
+            await chrome.storage.local.set({ settings: s });
+            renderWeb();
+        };
+        if (off || (page && page.skip === 'disabled')) {
+            $('page-meta').textContent = U.t(off ? 'pageDisabled' : 'pageReload');
+            return;
+        }
+        if (!page || page.skip) {
+            $('page-meta').textContent = U.t('pageReload');
+            return;
+        }
+        const g = P.pageGrams(page.bytes);
+        const grade = P.grade(g);
+        gradeEl.textContent = grade;
+        gradeEl.style.background = P.GRADE_COLORS[grade];
+        gradeEl.style.color = ['C'].includes(grade) ? '#1c1917' : '#fff';
+        $('page-co2').textContent = U.grams(g);
+        let meta = U.t('pageMeta', [U.bytes(page.bytes), U.int(page.requests)]);
+        if (page.unsized) meta += ` · ${U.t('pageUnsized', [U.int(page.unsized)])}`;
+        $('page-meta').textContent = meta;
+    }
+
+    // Activer la mesure : l'option est enregistrée avant la demande d'accès, car Chrome peut fermer la popup
+    // pendant que sa fenêtre d'autorisation est ouverte. Sans l'accès accordé, la mesure reste éteinte.
+    $('web-enable').addEventListener('click', async () => {
+        const s = await U.getSettings();
+        s.web = true;
+        await chrome.storage.local.set({ settings: s });
+        await chrome.permissions.request(U.ALL_SITES).catch(() => false);
+        renderWeb();
+    });
 
     async function load() {
         stats = await U.getStats();
@@ -256,6 +364,8 @@
     }
 
     chrome.storage.onChanged.addListener((changes, area) => {
+        if (area === 'local' && (changes.web || changes.settings)) renderWeb();
+        if (area === 'session') renderPageNow();
         if (area === 'local' && changes.stats) load();
         if (area === 'local' && changes.settings && stats) {
             renderTips();
@@ -270,6 +380,7 @@
     });
 
     load();
+    renderWeb();
     renderRecent();
     renderSite();
     setInterval(renderSite, 2000); // diagnostic à jour pendant qu'une réponse s'écrit

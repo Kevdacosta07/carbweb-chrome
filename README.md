@@ -1,6 +1,16 @@
 # CarbWeb pour Chrome
 
-Extension Chrome (Manifest V3) qui estime l'énergie et le CO₂ des réponses d'IA générative que vous recevez, et qui en tient des statistiques locales : aujourd'hui, 7 jours, total et détail par service.
+Extension Chrome (Manifest V3) qui estime le CO₂ des pages web que vous visitez et l'énergie et le CO₂ des réponses d'IA générative que vous recevez. Elle en tient des statistiques locales : aujourd'hui, 7 jours, total, détail par site et par service.
+
+## Pages web visitées
+
+Option désactivée par défaut, activée depuis la popup (« Activer la mesure des pages ») ou les réglages. L'activation demande l'accès à tous les sites (`optional_host_permissions: <all_urls>`) ; la désactivation dans les réglages le rend à Chrome. Sans cet accès, Chrome n'envoie aucun événement réseau à l'extension.
+
+1. **Une page = un chargement complet dans un onglet.** Elle commence à la requête `main_frame` de l'onglet (`webRequest.onBeforeRequest`) et dure jusqu'au chargement suivant. Les redirections d'une même navigation restent une seule page. Les changements d'adresse sans rechargement (applications d'une seule page) s'ajoutent à la page en cours.
+2. **Poids.** Pour chaque fichier reçu dans l'onglet (`webRequest.onCompleted`), l'extension ajoute la taille annoncée par le serveur (`Content-Length`), comme [Carbonalyser](https://github.com/carbonalyser/Carbonalyser) de The Shift Project. Un fichier servi par le cache du navigateur compte zéro : une page déjà visitée pèse donc moins, comme dans la réalité. Un fichier envoyé par morceaux, sans taille annoncée, n'est pas compté ; la popup indique combien de fichiers sont dans ce cas pour la page ouverte.
+3. **CO₂ et note.** [src/pages.js](src/pages.js) applique le modèle Sustainable Web Design v4 de carbweb.ch (CO2.js) : 0,300 kWh par Go x 494 g CO₂/kWh, soit 0,1482 g par Mo, et les mêmes seuils de note A+ à F. L'hébergement vert n'est pas vérifié (il faudrait une requête réseau) : un site hébergé en vert obtient sur carbweb.ch un chiffre jusqu'à 18 % plus bas. `npm test` compare le calcul à CO2.js.
+4. **Exclus.** Les moteurs de recherche (Google, Bing, DuckDuckGo, Brave Search, Yahoo, Ecosia, Qwant, Startpage, Yandex, Baidu, Lilo, Swisscows, Mojeek, AOL) : seule l'arrivée sur un site compte. Pour Google, seul le domaine de recherche (`www.google.*`) est exclu : Maps, Gmail ou Docs ont leur propre sous-domaine et sont comptés. Sont aussi exclus les pages du navigateur, les sites de la liste « Sites désactivés » et les requêtes hors onglet (service workers des sites).
+5. **Stockage.** `chrome.storage.local`, clé `web` : par jour, nombre de pages et octets, avec le détail par domaine (`{ domaine: [pages, octets] }`) gardé 31 jours ; total depuis le début, avec les 300 domaines les plus lourds. Jamais l'adresse complète ni le contenu des pages. La page en cours de chaque onglet (domaine, octets, fichiers) est dans `chrome.storage.session`, effacée à la fermeture du navigateur.
 
 Services suivis :
 
@@ -55,7 +65,7 @@ La popup affiche un conseil de réduction, calculé par [src/tips.js](src/tips.j
 
 ## Bilan sur carbweb.ch
 
-Le bouton « Voir mon bilan complet sur carbweb.ch » de la popup ([src/export.js](src/export.js)) ouvre `https://carbweb.ch/extension` (ou `/de/extension`, `/en/extension`) avec les statistiques dans le fragment de l'adresse : `#b1.` suivi du JSON compressé (deflate-raw) en base64url. Le navigateur n'envoie jamais le fragment au serveur : la page de CarbWeb (`app/[lang]/extension`, `utils/extensionReport.ts`) le décode dans le navigateur, puis le retire de l'adresse et le garde dans le `sessionStorage` de l'onglet. Le fragment contient les compteurs par service, le détail des 365 derniers jours, le journal des dernières réponses (sans texte) et le nombre de recherches sans IA. Environ 6 Ko pour 45 jours d'usage.
+Le bouton « Voir mon bilan complet sur carbweb.ch » de la popup ([src/export.js](src/export.js)) ouvre `https://carbweb.ch/extension` (ou `/de/extension`, `/en/extension`) avec les statistiques dans le fragment de l'adresse : `#b1.` suivi du JSON compressé (deflate-raw) en base64url. Le navigateur n'envoie jamais le fragment au serveur : la page de CarbWeb (`app/[lang]/extension`, `utils/extensionReport.ts`) le décode dans le navigateur, puis le retire de l'adresse et le garde dans le `sessionStorage` de l'onglet. Le fragment contient les compteurs par service, le détail des 365 derniers jours, le journal des dernières réponses (sans texte) et le nombre de recherches sans IA. Si la mesure des pages est activée, il contient aussi les pages et octets par jour et les 100 sites les plus lourds depuis le début (domaine, pages, octets, jamais l'adresse complète) : la page du bilan les affiche dans « Sites consultés », avec le CO₂ et la note de chaque site. Environ 6 Ko pour 45 jours d'usage, quelques Ko de plus avec les sites.
 
 ## Confidentialité
 
@@ -63,7 +73,8 @@ Le bouton « Voir mon bilan complet sur carbweb.ch » de la popup ([src/export.j
 - `chrome.storage.local` ne contient que des compteurs par jour et par service : nombre de réponses, tokens estimés, Wh et g CO₂ (bas et haut), nombre de réponses au modèle supposé. S'y ajoutent les réglages (services suivis, sites désactivés) un journal des 30 dernières réponses comptées (heure, service, modèle, tokens, Wh et g CO₂), sans texte, et le nombre de recherches rouvertes sans IA, par jour.
 - **Aperçu dans la popup.** Pour vérifier ce qui a été mesuré, la popup affiche, pour l'onglet ouvert, les dernières réponses comptées avec un extrait (début et fin) et, en dépliant « Voir le texte mesuré », le texte exact qui a été compté (pour l'Aperçu IA de Google, la réponse affichée par Google). Ce texte est gardé dans la mémoire de l'onglet, au plus 10 réponses de 20 000 caractères, et n'est transmis qu'à la popup quand elle le demande. Il n'est jamais enregistré et disparaît quand on ferme ou recharge l'onglet.
 - Le détail par jour est gardé 400 jours. Le total est conservé jusqu'à ce que l'utilisateur efface ses statistiques dans les réglages.
-- **Aucune requête réseau.** La CSP des pages de l'extension contient `connect-src 'none'`, et le service worker ne fait aucun appel. La seule permission demandée est `storage`. Les content scripts ne sont injectés que sur les adresses des services suivis.
+- **Aucune requête réseau.** La CSP des pages de l'extension contient `connect-src 'none'`, et le service worker ne fait aucun appel. Permissions : `storage`, et `webRequest` pour observer la taille des fichiers téléchargés (sans bloquer ni modifier aucune requête). L'accès à tous les sites n'est demandé que si l'utilisateur active la mesure des pages. Les content scripts ne sont injectés que sur les adresses des services suivis.
+- **Pages web.** Seuls le domaine, le nombre de pages et les octets sont enregistrés (voir plus haut).
 - Le service worker n'accepte des comptes que des content scripts de l'extension (`sender.id`), pas d'une page web.
 
 ### Paragraphe proposé pour carbweb.ch/confidentialite
@@ -109,6 +120,7 @@ Pas d'étape de build : les fichiers de `src/` sont chargés tels quels.
 npm install                 # playwright-core, pour les tests dans Chrome
 npm test                    # calcul identique à CarbWeb, mots, modèles, détection
 npm run e2e                 # 17 scénarios dans Google Chrome (pages imitant chaque service)
+npm run e2e:pages           # 7 scénarios de mesure des pages web (serveur local, tailles connues)
 npm run screens             # idem, et met à jour store/*.png
 npm run locales             # régénère _locales/*/messages.json depuis scripts/locales.mjs
 npm run icons               # régénère les PNG depuis icons/icon.svg

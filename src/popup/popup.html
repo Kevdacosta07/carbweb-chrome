@@ -23,6 +23,38 @@
     </nav>
 
     <main>
+        <section class="web" id="web">
+            <h2 data-i18n="webTitle"></h2>
+            <div id="web-off" class="web-off" hidden>
+                <p data-i18n="webOffText"></p>
+                <button type="button" id="web-enable" class="btn primary" data-i18n="webEnable"></button>
+            </div>
+            <div id="web-on" hidden>
+                <div class="page-now" id="page-now" hidden>
+                    <div class="page-head">
+                        <span class="grade" id="page-grade"></span>
+                        <span class="page-id"><small data-i18n="pageNow"></small><br><b id="page-host"></b></span>
+                        <b class="page-co2" id="page-co2"></b>
+                    </div>
+                    <div class="meta" id="page-meta"></div>
+                    <button type="button" id="page-toggle" class="btn page-toggle" hidden></button>
+                </div>
+                <div class="hero">
+                    <div class="big"><span id="web-co2">0</span> <small>CO₂</small></div>
+                    <div class="row">
+                        <span><b id="web-pages">0</b> <span id="web-pages-label" data-i18n="webPages"></span></span>
+                        <span><span data-i18n="webWeight"></span> <b id="web-bytes">0</b></span>
+                    </div>
+                    <div class="sub" id="web-car"></div>
+                </div>
+                <p class="empty" id="web-empty" data-i18n="webEmpty" hidden></p>
+                <ul class="services" id="web-sites"></ul>
+                <p class="note" data-i18n="webNote"></p>
+            </div>
+        </section>
+
+        <h2 class="block-title" data-i18n="aiTitle"></h2>
+
         <section class="site-box" id="site" hidden>
             <div class="site">
                 <span><span id="site-label"></span><br><small id="site-diag"></small></span>
@@ -93,6 +125,7 @@
     </footer>
 
     <script src="../footprint.js"></script>
+    <script src="../pages.js"></script>
     <script src="../services.js"></script>
     <script src="../tips.js"></script>
     <script src="../export.js"></script>

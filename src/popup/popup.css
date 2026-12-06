@@ -174,3 +174,22 @@ footer p { margin: 0 0 4px; }
 .switch input { margin: 3px 0 0; accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
 .switch small { color: var(--muted); font-size: 11px; }
 .report { display: block; width: 100%; margin: 0 0 14px; padding: 8px 12px; font-weight: 600; }
+
+/* Pages web visitées */
+.web { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.web-off p { margin: 0 0 8px; font-size: 13px; }
+.web-off .btn { width: 100%; padding: 8px 12px; font-weight: 600; }
+.block-title { margin-top: 2px; }
+.page-now { margin-bottom: 12px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; }
+.page-head { display: flex; align-items: center; gap: 10px; }
+.page-id { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.page-id small { color: var(--muted); font-size: 11px; }
+.page-co2 { white-space: nowrap; font-size: 14px; }
+.page-now .meta { margin-top: 4px; color: var(--muted); font-size: 11px; }
+.grade {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 30px; height: 30px; padding: 0 4px; border-radius: 8px;
+    background: var(--panel); color: #1c1917; font-weight: 700; font-size: 14px;
+}
+.grade:empty { display: none; }
+.page-toggle { margin-top: 6px; padding: 3px 8px; font-size: 11px; }

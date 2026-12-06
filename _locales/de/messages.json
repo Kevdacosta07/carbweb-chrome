@@ -3,10 +3,64 @@
     "message": "CarbWeb: Fussabdruck Ihrer KI"
   },
   "extDescription": {
-    "message": "Schätzt Energie und CO₂ Ihrer KI-Antworten (ChatGPT, Claude, Gemini, Le Chat...). Alle Daten bleiben in Ihrem Browser."
+    "message": "Schätzt den CO₂-Ausstoss besuchter Webseiten und der Antworten Ihrer KI-Assistenten. Alles bleibt in Ihrem Browser."
   },
   "actionTitle": {
-    "message": "Fussabdruck Ihrer KI-Antworten"
+    "message": "Fussabdruck Ihrer Webseiten und KI-Antworten"
+  },
+  "webTitle": {
+    "message": "Besuchte Webseiten"
+  },
+  "aiTitle": {
+    "message": "KI-Antworten"
+  },
+  "webOffText": {
+    "message": "Messen Sie den CO₂-Ausstoss jeder geladenen Seite mit der Berechnung von carbweb.ch. Chrome fragt Sie nach dem Zugriff auf die Websites: Die Erweiterung liest dort nur die Grösse der heruntergeladenen Dateien, und nichts wird gesendet."
+  },
+  "webEnable": {
+    "message": "Messung der Seiten aktivieren"
+  },
+  "webToggle": {
+    "message": "Besuchte Webseiten messen"
+  },
+  "webHelp": {
+    "message": "Jede geladene Seite wird gewogen (vom Server angegebene Grösse der heruntergeladenen Dateien) und mit dem Modell Sustainable Web Design v4 in CO₂ umgerechnet, wie auf carbweb.ch. Suchmaschinen werden nicht gezählt. Beim Aktivieren wird der Zugriff auf alle Websites angefragt, beim Deaktivieren an Chrome zurückgegeben. Nur Domain, Anzahl Seiten und deren Gewicht bleiben in diesem Browser."
+  },
+  "webPages": {
+    "message": "Seiten"
+  },
+  "webOnePage": {
+    "message": "Seite"
+  },
+  "webWeight": {
+    "message": "Gewicht"
+  },
+  "webEmpty": {
+    "message": "Für diesen Zeitraum wurde keine Seite gezählt. Öffnen Sie eine Website und schauen Sie dann wieder hier."
+  },
+  "webNote": {
+    "message": "Modell Sustainable Web Design v4 wie auf carbweb.ch, mit dem weltweiten Strommix. Dateien, die schon im Browser-Cache liegen, zählen null."
+  },
+  "perPage": {
+    "message": "$1 pro Seite"
+  },
+  "pageNow": {
+    "message": "Diese Seite"
+  },
+  "pageMeta": {
+    "message": "$1 heruntergeladen · $2 Dateien"
+  },
+  "pageUnsized": {
+    "message": "$1 ohne angegebene Grösse"
+  },
+  "pageSearch": {
+    "message": "Suchmaschine: nicht gezählt."
+  },
+  "pageDisabled": {
+    "message": "Website deaktiviert: nicht gezählt."
+  },
+  "pageReload": {
+    "message": "Laden Sie die Seite neu, um sie zu messen."
   },
   "today": {
     "message": "Heute"
@@ -93,7 +147,7 @@
     "message": "Hier aktivieren"
   },
   "privacyShort": {
-    "message": "Schätzung nach der EcoLogits-Methode. Kein Text wird gespeichert oder gesendet: nur Zähler bleiben in Ihrem Browser."
+    "message": "Webseiten: Modell Sustainable Web Design. KI: EcoLogits-Methode. Nichts wird gesendet: Nur Zähler und Domainnamen bleiben in Ihrem Browser."
   },
   "method": {
     "message": "Methode"
@@ -114,7 +168,7 @@
     "message": "Deaktivierte Seiten"
   },
   "sitesHelp": {
-    "message": "Domains, auf denen die Erfassung ausgeschaltet ist, inklusive Subdomains (zum Beispiel chatgpt.com)."
+    "message": "Domains, auf denen nichts gezählt wird, weder Seiten noch KI-Antworten, inklusive Subdomains (zum Beispiel chatgpt.com)."
   },
   "sitePlaceholder": {
     "message": "domain.ch"
@@ -132,7 +186,7 @@
     "message": "Ihre Daten"
   },
   "dataHelp": {
-    "message": "Nur in diesem Browser gespeichert: Anzahl der Antworten, geschätzte Tokens, geschätzte Energie und CO₂, pro Tag und Dienst, sowie Uhrzeit, Dienst und Modell der letzten 30 Antworten und die Anzahl der Suchen ohne KI-Antwort. Die Tageswerte werden 400 Tage aufbewahrt. Nie der Text Ihrer Fragen oder der Antworten."
+    "message": "Nur in diesem Browser gespeichert: wenn die Seitenmessung aktiv ist, Anzahl und Gewicht der Seiten pro Tag und Domain (Detail pro Domain 31 Tage aufbewahrt); Anzahl der Antworten, geschätzte Tokens, geschätzte Energie und CO₂, pro Tag und Dienst, sowie Uhrzeit, Dienst und Modell der letzten 30 Antworten und die Anzahl der Suchen ohne KI-Antwort. Die Tageswerte werden 400 Tage aufbewahrt. Nie der Text Ihrer Fragen oder der Antworten."
   },
   "since": {
     "message": "Statistik seit dem $1."

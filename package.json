@@ -1,16 +1,17 @@
 {
   "name": "carbweb-chrome",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "private": true,
-  "description": "Extension Chrome CarbWeb : empreinte carbone estimée des réponses d'IA générative.",
+  "description": "Extension Chrome CarbWeb : empreinte carbone estimée des pages web visitées et des réponses d'IA générative.",
   "license": "MPL-2.0",
   "scripts": {
     "test": "node --test tests/unit.test.mjs",
     "e2e": "node tests/e2e.cjs",
     "screens": "node tests/e2e.cjs --screens",
-    "locales": "node scripts/locales.mjs",
     "icons": "node scripts/icons.cjs",
-    "zip": "sh scripts/zip.sh"
+    "zip": "sh scripts/zip.sh",
+    "e2e:pages": "node tests/e2e-pages.cjs",
+    "locales": "node scripts/locales.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.63.0"

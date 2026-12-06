@@ -26,6 +26,17 @@
 
     /** Grammes -> « 12 g » ou « 1,2 kg ». */
     const grams = (g) => (g >= 1000 ? `${num(g / 1000)} kg` : `${num(g)} g`);
+    /** Octets -> « 850 Ko », « 1,2 Mo » (unités françaises en français, kB/MB ailleurs). */
+    function bytes(b) {
+        const units = uiLang === 'fr' ? ['o', 'Ko', 'Mo', 'Go'] : ['B', 'kB', 'MB', 'GB'];
+        let v = b;
+        let i = 0;
+        while (v >= 1000 && i < units.length - 1) {
+            v /= 1000;
+            i++;
+        }
+        return `${num(i === 0 ? Math.round(v) : v)} ${units[i]}`;
+    }
     /** Wh -> « 3,4 Wh » ou « 1,2 kWh ». */
     const wh = (w) => (w >= 1000 ? `${num(w / 1000)} kWh` : `${num(w)} Wh`);
 
@@ -76,8 +87,39 @@
 
     async function getSettings() {
         const { settings } = await chrome.storage.local.get('settings');
-        return { services: {}, disabledSites: [], ...(settings || {}) };
+        return { services: {}, disabledSites: [], web: false, ...(settings || {}) };
     }
 
-    root.CarbWebUI = { t, locale, uiLang, applyI18n, num, int, grams, wh, serviceName, dayKey, aggregate, getStats, getSettings };
+    /** Pages web d'une période : nombre de pages, octets et détail par site ({ domaine: [pages, octets] }). */
+    async function getWeb(period) {
+        const { web } = await chrome.storage.local.get('web');
+        const out = { p: 0, b: 0, s: {} };
+        if (!web || web.v !== 1) return out;
+        let source = [];
+        if (period === 'total') source = [web.total || {}];
+        else {
+            const n = period === 'week' ? 7 : 1;
+            for (let i = 0; i < n; i++) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                source.push((web.days || {})[dayKey(d)] || {});
+            }
+        }
+        for (const x of source) {
+            out.p += x.p || 0;
+            out.b += x.b || 0;
+            for (const [h, [p, b]] of Object.entries(x.s || {})) {
+                const site = (out.s[h] ||= [0, 0]);
+                site[0] += p;
+                site[1] += b;
+            }
+        }
+        return out;
+    }
+
+    /** Accès à tous les sites, demandé seulement quand l'utilisateur active la mesure des pages web. */
+    const ALL_SITES = { origins: ['<all_urls>'] };
+    const webGranted = () => chrome.permissions.contains(ALL_SITES).catch(() => false);
+
+    root.CarbWebUI = { t, locale, uiLang, applyI18n, num, int, grams, wh, bytes, serviceName, dayKey, aggregate, getStats, getSettings, getWeb, ALL_SITES, webGranted };
 })(globalThis);

@@ -51,6 +51,7 @@
         }
 
         $('noai').checked = !!s.noAiSearch;
+        $('web').checked = !!s.web && (await U.webGranted());
 
         const list = $('sites');
         list.textContent = '';
@@ -92,6 +93,17 @@
     });
 
     $('noai').addEventListener('change', (e) => save((x) => (x.noAiSearch = e.target.checked)));
+
+    // Pages web : l'accès à tous les sites est demandé à l'activation et rendu à Chrome à la désactivation.
+    $('web').addEventListener('change', async (e) => {
+        if (e.target.checked) {
+            const granted = await chrome.permissions.request(U.ALL_SITES).catch(() => false);
+            await save((x) => (x.web = granted));
+        } else {
+            await save((x) => (x.web = false));
+            await chrome.permissions.remove(U.ALL_SITES).catch(() => {});
+        }
+    });
 
     $('reset').addEventListener('click', async () => {
         if (!confirm(U.t('resetConfirm'))) return;

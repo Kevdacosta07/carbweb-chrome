@@ -8,9 +8,9 @@ import path from 'node:path';
 import vm from 'node:vm';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const ctx = {};
+const ctx = { URL }; // URL existe dans le navigateur, pas dans un contexte vm vide
 vm.createContext(ctx);
-for (const f of ['footprint.js', 'services.js', 'tips.js']) vm.runInContext(readFileSync(path.join(here, '../src', f), 'utf8'), ctx);
+for (const f of ['footprint.js', 'pages.js', 'services.js', 'tips.js']) vm.runInContext(readFileSync(path.join(here, '../src', f), 'utf8'), ctx);
 const plain = (v) => JSON.parse(JSON.stringify(v));
 const F = ctx.CarbWebFootprint;
 const S = ctx.CarbWebServices;
@@ -111,4 +111,31 @@ test('conseils : modèle plus léger, Aperçus IA de Google, réponses longues',
     // Une réponse de plus d'une semaine ne sert plus d'exemple.
     const old = T.build({ F, week, recent: [{ ...recent[1], t: now - 8 * 86400000 }], settings: {}, now }).map((t) => t.id);
     assert.ok(!old.includes('lighter'));
+});
+
+// Pages web : même calcul et mêmes notes que carbweb.ch (CO2.js, modèle SWD v4, sans hébergement vert).
+const P = ctx.CarbWebPages;
+const co2js = path.resolve(process.env.CARBWEB_DIR || path.join(here, '../../CarbWeb'), 'node_modules/@tgwf/co2/dist/cjs/index-node.js');
+
+test('poids d\'une page : même CO₂ et même note que CO2.js', { skip: !existsSync(co2js) && 'CO2.js absent' }, async () => {
+    const { co2 } = (await import(co2js)).default;
+    const swd = new co2({ model: 'swd', version: 4 });
+    const rated = new co2({ model: 'swd', version: 4, rating: true });
+    for (const bytes of [1, 120_000, 300_000, 534_000, 1_000_000, 1_159_999, 2_300_000, 5_000_000, 40_000_000]) {
+        assert.ok(Math.abs(P.pageGrams(bytes) - swd.perByte(bytes, false)) < 1e-9, `${bytes} octets`);
+        assert.equal(P.grade(P.pageGrams(bytes)), rated.perByte(bytes, false).rating, `note pour ${bytes} octets`);
+    }
+});
+
+test('moteurs de recherche exclus, sites comptés', () => {
+    for (const url of ['https://www.google.com/search?q=x', 'https://www.google.ch/', 'https://google.fr/search?q=a', 'https://www.bing.com/search?q=x',
+        'https://duckduckgo.com/?q=x', 'https://noai.duckduckgo.com/?q=x', 'https://search.brave.com/search?q=x', 'https://www.ecosia.org/search?q=x',
+        'https://www.qwant.com/?q=x', 'https://www.startpage.com/do/search', 'https://fr.search.yahoo.com/search?p=x']) {
+        assert.equal(P.isCountable(url), false, url);
+    }
+    for (const url of ['https://carbweb.ch/', 'https://www.helveit.ch/blog', 'https://maps.google.com/', 'https://mail.google.com/', 'https://chatgpt.com/', 'http://example.org/a']) {
+        assert.equal(P.isCountable(url), true, url);
+    }
+    for (const url of ['chrome://newtab/', 'file:///tmp/a.html', 'chrome-extension://abc/popup.html', 'not a url']) assert.equal(P.isCountable(url), false, url);
+    assert.equal(P.hostOf('https://www.Helveit.ch/x'), 'helveit.ch');
 });

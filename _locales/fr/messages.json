@@ -3,10 +3,64 @@
     "message": "CarbWeb : empreinte de vos IA"
   },
   "extDescription": {
-    "message": "Estime l'énergie et le CO₂ des réponses d'IA que vous recevez (ChatGPT, Claude, Gemini, Le Chat...). Tout reste dans votre navigateur."
+    "message": "Estime le CO₂ des pages web que vous visitez et des réponses de vos assistants d'IA. Tout reste dans votre navigateur."
   },
   "actionTitle": {
-    "message": "Empreinte de vos réponses d'IA"
+    "message": "Empreinte de vos pages web et réponses d'IA"
+  },
+  "webTitle": {
+    "message": "Pages web visitées"
+  },
+  "aiTitle": {
+    "message": "Réponses d'IA"
+  },
+  "webOffText": {
+    "message": "Mesurez le CO₂ de chaque page que vous chargez, avec le calcul de carbweb.ch. Chrome vous demandera l'accès aux sites : l'extension n'y lit que la taille des fichiers téléchargés, et rien n'est envoyé."
+  },
+  "webEnable": {
+    "message": "Activer la mesure des pages"
+  },
+  "webToggle": {
+    "message": "Mesurer les pages web visitées"
+  },
+  "webHelp": {
+    "message": "Chaque page chargée est pesée (taille des fichiers téléchargés, annoncée par le serveur) et convertie en CO₂ avec le modèle Sustainable Web Design v4, comme sur carbweb.ch. Les moteurs de recherche ne sont pas comptés. L'activation demande l'accès à tous les sites ; la désactivation le rend à Chrome. Seuls le domaine, le nombre de pages et leur poids sont gardés dans ce navigateur."
+  },
+  "webPages": {
+    "message": "pages"
+  },
+  "webOnePage": {
+    "message": "page"
+  },
+  "webWeight": {
+    "message": "Poids"
+  },
+  "webEmpty": {
+    "message": "Aucune page comptée pour cette période. Ouvrez un site web, puis revenez ici."
+  },
+  "webNote": {
+    "message": "Modèle Sustainable Web Design v4, comme carbweb.ch, avec la moyenne mondiale de l'électricité. Les fichiers déjà dans le cache du navigateur comptent zéro."
+  },
+  "perPage": {
+    "message": "$1 par page"
+  },
+  "pageNow": {
+    "message": "Cette page"
+  },
+  "pageMeta": {
+    "message": "$1 téléchargés · $2 fichiers"
+  },
+  "pageUnsized": {
+    "message": "$1 sans taille annoncée"
+  },
+  "pageSearch": {
+    "message": "Moteur de recherche : non compté."
+  },
+  "pageDisabled": {
+    "message": "Site désactivé : non compté."
+  },
+  "pageReload": {
+    "message": "Rechargez la page pour la mesurer."
   },
   "today": {
     "message": "Aujourd'hui"
@@ -93,7 +147,7 @@
     "message": "Réactiver ici"
   },
   "privacyShort": {
-    "message": "Estimation selon la méthode EcoLogits. Aucun texte n'est enregistré ni envoyé : seuls des compteurs restent dans votre navigateur."
+    "message": "Pages web : modèle Sustainable Web Design. IA : méthode EcoLogits. Rien n'est envoyé : seuls des compteurs et des noms de domaine restent dans votre navigateur."
   },
   "method": {
     "message": "Méthode"
@@ -114,7 +168,7 @@
     "message": "Sites désactivés"
   },
   "sitesHelp": {
-    "message": "Domaines sur lesquels le suivi est coupé, sous-domaines compris (par exemple chatgpt.com)."
+    "message": "Domaines sur lesquels rien n'est compté, ni les pages ni les réponses d'IA, sous-domaines compris (par exemple chatgpt.com)."
   },
   "sitePlaceholder": {
     "message": "domaine.com"
@@ -132,7 +186,7 @@
     "message": "Vos données"
   },
   "dataHelp": {
-    "message": "Sont conservés, dans ce navigateur seulement : le nombre de réponses, les tokens estimés, l'énergie et le CO₂ estimés, par jour et par service, ainsi que l'heure, le service et le modèle des 30 dernières réponses et le nombre de recherches faites sans réponse IA. Le détail par jour est gardé 400 jours. Jamais le texte de vos questions ni des réponses."
+    "message": "Sont conservés, dans ce navigateur seulement : si la mesure des pages est active, le nombre de pages et leur poids par jour et par domaine (détail par domaine gardé 31 jours) ; le nombre de réponses, les tokens estimés, l'énergie et le CO₂ estimés, par jour et par service, ainsi que l'heure, le service et le modèle des 30 dernières réponses et le nombre de recherches faites sans réponse IA. Le détail par jour est gardé 400 jours. Jamais le texte de vos questions ni des réponses."
   },
   "since": {
     "message": "Statistiques depuis le $1."

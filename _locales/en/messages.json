@@ -3,10 +3,64 @@
     "message": "CarbWeb: your AI footprint"
   },
   "extDescription": {
-    "message": "Estimates the energy and CO₂ of the AI answers you receive (ChatGPT, Claude, Gemini, Le Chat...). Everything stays in your browser."
+    "message": "Estimates the CO₂ of the web pages you visit and of the answers from your AI assistants. Everything stays in your browser."
   },
   "actionTitle": {
-    "message": "Footprint of your AI answers"
+    "message": "Footprint of your web pages and AI answers"
+  },
+  "webTitle": {
+    "message": "Web pages visited"
+  },
+  "aiTitle": {
+    "message": "AI answers"
+  },
+  "webOffText": {
+    "message": "Measure the CO₂ of every page you load, with the carbweb.ch calculation. Chrome will ask you for access to sites: the extension only reads the size of downloaded files, and nothing is sent."
+  },
+  "webEnable": {
+    "message": "Turn on page measurement"
+  },
+  "webToggle": {
+    "message": "Measure the web pages I visit"
+  },
+  "webHelp": {
+    "message": "Every page you load is weighed (size of the downloaded files, as announced by the server) and converted to CO₂ with the Sustainable Web Design v4 model, as on carbweb.ch. Search engines are not counted. Turning it on asks for access to all sites; turning it off hands that access back to Chrome. Only the domain, the number of pages and their weight are kept in this browser."
+  },
+  "webPages": {
+    "message": "pages"
+  },
+  "webOnePage": {
+    "message": "page"
+  },
+  "webWeight": {
+    "message": "Weight"
+  },
+  "webEmpty": {
+    "message": "No page counted for this period. Open a website, then come back here."
+  },
+  "webNote": {
+    "message": "Sustainable Web Design v4 model, as on carbweb.ch, with the global average electricity mix. Files already in the browser cache count as zero."
+  },
+  "perPage": {
+    "message": "$1 per page"
+  },
+  "pageNow": {
+    "message": "This page"
+  },
+  "pageMeta": {
+    "message": "$1 downloaded · $2 files"
+  },
+  "pageUnsized": {
+    "message": "$1 without a stated size"
+  },
+  "pageSearch": {
+    "message": "Search engine: not counted."
+  },
+  "pageDisabled": {
+    "message": "Site turned off: not counted."
+  },
+  "pageReload": {
+    "message": "Reload the page to measure it."
   },
   "today": {
     "message": "Today"
@@ -93,7 +147,7 @@
     "message": "Turn on here"
   },
   "privacyShort": {
-    "message": "Estimate based on the EcoLogits method. No text is stored or sent: only counters stay in your browser."
+    "message": "Web pages: Sustainable Web Design model. AI: EcoLogits method. Nothing is sent: only counters and domain names stay in your browser."
   },
   "method": {
     "message": "Method"
@@ -114,7 +168,7 @@
     "message": "Turned-off sites"
   },
   "sitesHelp": {
-    "message": "Domains where tracking is off, subdomains included (for example chatgpt.com)."
+    "message": "Domains where nothing is counted, neither pages nor AI answers, subdomains included (for example chatgpt.com)."
   },
   "sitePlaceholder": {
     "message": "domain.com"
@@ -132,7 +186,7 @@
     "message": "Your data"
   },
   "dataHelp": {
-    "message": "Stored in this browser only: number of answers, estimated tokens, estimated energy and CO₂, per day and per service, plus the time, service and model of the last 30 answers and the number of searches made without an AI answer. Daily detail is kept for 400 days. Never the text of your questions or of the answers."
+    "message": "Stored in this browser only: if page measurement is on, the number and weight of pages per day and per domain (per-domain detail kept 31 days); number of answers, estimated tokens, estimated energy and CO₂, per day and per service, plus the time, service and model of the last 30 answers and the number of searches made without an AI answer. Daily detail is kept for 400 days. Never the text of your questions or of the answers."
   },
   "since": {
     "message": "Statistics since $1."
